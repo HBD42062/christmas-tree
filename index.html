@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b24"><title>圣诞树留言箱 🎄</title>
+<style>
+:root{--gold:#f4d58a;--cream:#fff8e9;--muted:#c6d8ce}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(circle at 50% 8%,#ffffff20,transparent 28rem),linear-gradient(145deg,#071b17,#12372e 55%,#081c18);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.65;z-index:0}.snow span{position:absolute;top:-12px;color:white;animation:fall linear infinite;text-shadow:0 0 8px white}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;width:min(960px,92%);margin:auto;padding:32px 0 55px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:.28em;font-size:12px}h1{font-size:clamp(30px,6vw,52px);margin:10px 0 8px;letter-spacing:.08em;text-shadow:0 4px 24px #0008}.subtitle{color:#d7e5d9;margin:0 0 18px}
+.tree-stage{position:relative;width:min(390px,90vw);height:390px;margin:0 auto 4px}.star{position:absolute;top:1px;left:50%;transform:translateX(-50%);color:#ffe7a3;font-size:45px;filter:drop-shadow(0 0 14px #ffdc78);z-index:3}.tree{position:absolute;inset:42px 0 0;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 10px 14px #0005)}.tier{width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #1d7550;margin-top:-7px;position:relative}.tier:after{content:"";position:absolute;left:calc(var(--w)*-.78);top:calc(var(--h)*.48);width:calc(var(--w)*1.56);height:9px;background:#2b9564;border-radius:50%;opacity:.7}.trunk{width:42px;height:48px;background:#80502d;margin-top:-2px;border-radius:3px}
+.lights{position:absolute;inset:0;pointer-events:none;color:#ffe59a;font-size:15px}.lights span{position:absolute;animation:twinkle 1.4s infinite alternate}.lights span:nth-child(1){top:90px;left:59%}.lights span:nth-child(2){top:172px;left:45%;animation-delay:.5s}.lights span:nth-child(3){top:245px;left:56%;animation-delay:.9s}.lights span:nth-child(4){top:130px;left:38%;animation-delay:.3s}@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+.ornament{position:absolute;z-index:4;width:32px;height:32px;border:2px solid #ffffff9c;border-radius:50%;box-shadow:0 0 13px currentColor, inset 0 0 8px #fff8;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;transform:translate(-50%,-50%);transition:transform .18s,filter .18s}.ornament:hover{transform:translate(-50%,-50%) scale(1.18);filter:brightness(1.25)}.ornament:focus-visible{outline:3px solid white;outline-offset:4px}.ornament.red{background:radial-gradient(circle at 30% 25%,#ffb1a0,#b92d35 65%,#6f1520)}.ornament.gold{background:radial-gradient(circle at 30% 25%,#fff0a9,#d89c2f 65%,#8c5a13)}.ornament.blue{background:radial-gradient(circle at 30% 25%,#c8efff,#3d8eaf 65%,#174b68)}.ornament.pink{background:radial-gradient(circle at 30% 25%,#ffd4e8,#c45b91 65%,#74305a)}.ornament.empty{opacity:.9;cursor:default}
+.music-btn{background:#ffffff18;border:1px solid #ffffff45;color:white;margin:5px 0 0}.music-btn[aria-pressed="true"]{background:#f4d58a;color:#352710;border-color:#f4d58a}
+.hint{color:var(--muted);font-size:12px;line-height:1.7}.legend{margin:7px 0 20px;color:#e8d7ad;font-size:13px}
+.panel{background:#ffffff12;border:1px solid #ffffff2b;border-radius:22px;padding:21px;backdrop-filter:blur(10px);box-shadow:0 18px 50px #0003;text-align:left;margin:16px auto}.panel h2{margin:0 0 14px;font-size:20px;color:var(--gold)}label{display:block;font-size:13px;color:#d9e8df;margin:12px 0 6px}input,textarea{width:100%;border:1px solid #ffffff38;border-radius:12px;background:#071e19a8;color:white;padding:12px 14px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:90px;resize:vertical}button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait;transform:none}.primary{background:linear-gradient(135deg,#f7dfa1,#d9ae59);color:#352710;margin-top:14px}.status{font-size:12px;color:var(--gold);min-height:18px;margin:8px 0}.columns{display:grid;gap:16px}.messages{display:grid;gap:11px}.message{border:1px solid #ffffff20;background:#071e1975;padding:14px 16px;border-radius:14px}.message-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:7px}.message strong{color:#ffe4a0}.message time{color:#a9c0b3;font-size:11px;white-space:nowrap}.message p{margin:0;line-height:1.65;overflow-wrap:anywhere}.empty{color:var(--muted);text-align:center;padding:18px}
+.modal-backdrop{position:fixed;inset:0;background:#020b09c9;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.note-card{width:min(420px,100%);background:linear-gradient(145deg,#174536,#0c2a22);border:1px solid #e9cb7a99;border-radius:22px;padding:25px;box-shadow:0 20px 80px #0009;text-align:left;position:relative}.note-card:before{content:"✦";position:absolute;right:20px;top:13px;color:var(--gold);font-size:24px}.note-card h2{color:var(--gold);margin:0 0 5px}.note-card .date{font-size:12px;color:#b8d0c1;margin-bottom:18px}.note-card p{white-space:pre-wrap;line-height:1.8;margin:0 0 20px;overflow-wrap:anywhere}.close{background:#ffffff18;border:1px solid #ffffff40;color:white}
+footer{color:#a9c0b3;font-size:12px;margin-top:25px}
+@media(min-width:740px){.columns{grid-template-columns:1fr 1fr;align-items:start}.panel{margin:12px 0}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="wrap">
+<div class="eyebrow">MERRY CHRISTMAS · 2026</div>
+<h1>圣诞树留言箱</h1>
+<p class="subtitle">每一颗小小的装饰球，都藏着一份温暖的祝福 ✨</p>
+
+<div class="tree-stage" id="treeStage" aria-label="点击圣诞树上的装饰球查看好友留言">
+  <div class="star">★</div>
+  <div class="tree">
+    <div class="tier" style="--w:78px;--h:94px"></div>
+    <div class="tier" style="--w:120px;--h:112px"></div>
+    <div class="tier" style="--w:164px;--h:128px"></div>
+    <div class="trunk"></div>
+  </div>
+  <div class="lights"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+  <div id="ornaments"></div>
+</div>
+<div class="legend" id="treeHint">🎄 正在读取好友的祝福……</div>
+
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♫ 播放温柔钢琴背景音乐</button>
+<p class="hint">原创轻柔钢琴风格旋律 · 点击按钮播放或暂停</p>
+
+<div class="columns">
+<section class="panel">
+<h2>🎁 挂上一颗新的祝福球</h2>
+<form id="messageForm">
+<label for="friendName">好友名称</label><input id="friendName" maxlength="24" placeholder="例如：小明" required>
+<label for="messageText">圣诞留言</label><textarea id="messageText" maxlength="300" placeholder="写下你的祝福、愿望或悄悄话……" required></textarea>
+<button class="primary" id="submitBtn" type="submit">把留言挂上圣诞树 ✨</button>
+</form>
+<div class="status" id="status" aria-live="polite"></div>
+<p class="hint">留言会同步显示给所有访问网页的好友。请不要填写电话、住址、密码等私人信息。</p>
+</section>
+<section class="panel">
+<h2>💌 最近挂上的祝福 <span id="count" class="hint">（0）</span></h2>
+<div class="messages" id="messages"><div class="empty">正在加载留言……</div></div>
+</section>
+</div>
+<footer>愿每一份心意，都能被温柔接住。Merry Christmas 🎄</footer>
+</main>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+<div class="note-card">
+<h2 id="modalName">好友的祝福</h2><div class="date" id="modalDate"></div>
+<p id="modalMessage"></p>
+<button class="close" id="closeModal" type="button">关闭</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// 将下面两项替换成 Supabase 项目中的 URL 与 anon/publishable key。
+const SUPABASE_URL = "https://bwpltypawekftbqssywn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_UtDoPMOgyqlgOQbUA2z_LA_LuJwCMEk";
+const TABLE = "christmas_messages";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("在这里") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("在这里");
+const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const snow=document.getElementById('snow');
+for(let i=0;i<34;i++){const f=document.createElement('span');f.textContent=Math.random()>.5?'❄':'·';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';snow.appendChild(f)}
+
+// 原创的轻柔钟琴/钢琴感背景旋律：使用 Web Audio 合成，不依赖第三方歌曲文件。
+let audioCtx=null, musicTimer=null, musicStep=0, musicPlaying=false;
+const melody=[{n:659,d:0.9},{n:784,d:0.9},{n:880,d:1.2},{n:784,d:0.9},{n:698,d:0.9},{n:587,d:1.3},{n:523,d:0.9},{n:587,d:0.9},{n:659,d:1.5},{n:0,d:0.5},{n:587,d:0.9},{n:659,d:0.9},{n:698,d:1.2},{n:659,d:0.9},{n:587,d:0.9},{n:523,d:1.5}];
+function pluck(freq,when,duration){
+ if(!freq)return;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+ osc.type='triangle';osc.frequency.setValueAtTime(freq,when);
+ filter.type='lowpass';filter.frequency.setValueAtTime(2400,when);
+ gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(0.11,when+0.018);gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+ osc.start(when);osc.stop(when+duration+0.03);
+}
+function scheduleMusic(){
+ if(!musicPlaying)return;
+ const now=audioCtx.currentTime;let t=now+0.04;
+ for(let i=0;i<melody.length;i++){const item=melody[(musicStep+i)%melody.length];pluck(item.n,t,item.d*0.95);if(item.n)pluck(item.n/2,t+0.01,item.d*0.72);t+=item.d;}
+ musicStep=(musicStep+melody.length)%melody.length;
+ musicTimer=setTimeout(scheduleMusic,(t-now)*1000-100);
+}
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ musicPlaying=!musicPlaying;
+ if(musicPlaying){musicBtn.textContent='♫ 暂停背景音乐';musicBtn.setAttribute('aria-pressed','true');scheduleMusic();}
+ else{clearTimeout(musicTimer);musicBtn.textContent='♫ 播放温柔钢琴背景音乐';musicBtn.setAttribute('aria-pressed','false');}
+});
+
+const form=document.getElementById('messageForm'),list=document.getElementById('messages'),count=document.getElementById('count'),statusEl=document.getElementById('status'),submitBtn=document.getElementById('submitBtn');
+const ornaments=document.getElementById('ornaments'),treeHint=document.getElementById('treeHint');
+const modal=document.getElementById('modal');
+const positions=[['25%','31%'],['42%','25%'],['64%','34%'],['34%','48%'],['56%','49%'],['76%','53%'],['20%','64%'],['43%','66%'],['66%','69%'],['82%','72%'],['30%','80%'],['54%','83%']];
+const colors=['red','gold','blue','pink'];
+let currentItems=[];
+function showNote(item){
+ document.getElementById('modalName').textContent=item.name||'好友的祝福';
+ document.getElementById('modalDate').textContent=item.created_at?new Date(item.created_at).toLocaleString('zh-CN'):'';
+ document.getElementById('modalMessage').textContent=item.message||'';
+ modal.classList.add('open');document.getElementById('closeModal').focus();
+}
+function closeNote(){modal.classList.remove('open')}
+document.getElementById('closeModal').addEventListener('click',closeNote);
+modal.addEventListener('click',e=>{if(e.target===modal)closeNote()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNote()});
+
+function render(items){
+ currentItems=items||[];count.textContent=`（${currentItems.length}）`;list.replaceChildren();ornaments.replaceChildren();
+ if(!currentItems.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='还没有留言，来挂上第一颗祝福球吧！';list.append(empty);treeHint.textContent='🎄 第一颗祝福球，等你来点亮';return}
+ treeHint.textContent='✨ 点击树上的彩色装饰球，打开好友的祝福';
+ currentItems.slice(0,12).forEach((item,i)=>{
+  const [left,top]=positions[i];const b=document.createElement('button');b.type='button';b.className='ornament '+colors[i%colors.length];b.style.left=left;b.style.top=top;b.setAttribute('aria-label','查看 '+item.name+' 的留言');b.title='查看 '+item.name+' 的留言';b.textContent='✦';b.addEventListener('click',()=>showNote(item));ornaments.append(b);
+ });
+ currentItems.slice(0,8).forEach(item=>{
+  const card=document.createElement('article');card.className='message';const head=document.createElement('div');head.className='message-head';const name=document.createElement('strong');name.textContent=item.name;
+  const time=document.createElement('time');time.textContent=new Date(item.created_at).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const p=document.createElement('p');p.textContent=item.message.length>72?item.message.slice(0,72)+'…':item.message;
+  head.append(name,time);card.append(head,p);card.addEventListener('click',()=>showNote(item));card.style.cursor='pointer';list.append(card);
+ });
+}
+async function loadMessages(){
+ if(!db){statusEl.textContent='云端尚未配置：请按 README 完成 Supabase 设置后，好友留言即可共享。';render([]);return}
+ statusEl.textContent='';const {data,error}=await db.from(TABLE).select('id,name,message,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){statusEl.textContent='读取失败：'+error.message;render([]);return}render(data||[]);
+ db.channel('christmas-live-messages').on('postgres_changes',{event:'*',schema:'public',table:TABLE},()=>loadMessages()).subscribe();
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const name=document.getElementById('friendName').value.trim(),message=document.getElementById('messageText').value.trim();if(!name||!message)return;
+ if(!db){statusEl.textContent='还没有连接云端数据库，暂时不能发送留言。请先完成 README 中的设置。';return}
+ submitBtn.disabled=true;statusEl.textContent='正在发送……';const {error}=await db.from(TABLE).insert({name,message});submitBtn.disabled=false;
+ if(error){statusEl.textContent='发送失败：'+error.message;return}form.reset();statusEl.textContent='留言成功！一颗新的祝福球亮起来啦 🎄';await loadMessages();
+});
+loadMessages();
+</script>
+</body></html>
